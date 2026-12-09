@@ -233,16 +233,19 @@
     const owner=user.id,original=snapshot.avatar_path;
     try{
       const path=await window.RaazAvatar.upload(client,user,file,original);
-      if(!user || user.id!==owner)return;
+      if(!snapshot || user?.id!==owner)return;
       snapshot.avatar_path=path;
       $('portal-photo-input').value='';
       feedback('portal-photo-feedback','Foto guardada de forma privada. No se publicará automáticamente.',
         'Photo saved privately. It will not be published automatically.');
       renderAvatar(path);
     }catch{
+      if(user?.id!==owner)return;
       feedback('portal-photo-feedback','No se pudo guardar la foto. Inténtalo de nuevo.',
         'Could not save your photo. Try again.');
-    }finally{uploadingPhoto=false;$('portal-photo-save').disabled=false;}
+    }finally{
+      if(user?.id===owner){uploadingPhoto=false;$('portal-photo-save').disabled=false;}
+    }
   }
   function render() {
     if (!snapshot || !user) return;
@@ -311,30 +314,45 @@
   }
   function onSession(session) {
     const next=session?.user||null;
-    const changed=!initialized || next?.id!==user?.id;
+    if(initialized && next?.id===user?.id){user=next;return;}
     initialized=true;
     user=next;
-    if(!next){snapshot=null;++loadSeq;++photoSeq;visible('signin');return;}
-    if(changed) {
-      void languagePreference.restore();
-      void load();
-    }
+    snapshot=null;
+    ++loadSeq;
+    ++photoSeq;
+    priorEditing=false;
+    uploadingPhoto=false;
+    $('portal-photo-save').disabled=false;
+    $('portal-photo-remove').disabled=false;
+    $('portal-prior-save').disabled=false;
+    $('portal-prior-form').reset();
+    $('portal-prior-form').hidden=true;
+    $('portal-photo-input').value='';
+    $('fighter-photo').removeAttribute('src');
+    $('portal-photo-feedback').textContent='';
+    $('portal-prior-feedback').textContent='';
+    $('emailLanguageSaving').textContent='';
+    if(!user){visible('signin');return;}
+    void load();
+    void languagePreference.restore();
   }
   $('portal-refresh').onclick=load;
   $('portal-photo-save').onclick=savePhoto;
   $('portal-photo-remove').onclick=async()=>{
     if(!user || !snapshot || uploadingPhoto || !snapshot.avatar_path)return;
-    const old=snapshot.avatar_path;
+    const old=snapshot.avatar_path, owner=user.id;
     $('portal-photo-remove').disabled=true;
     try {
       await window.RaazAvatar.remove(client,user,old);
+      if(user?.id!==owner || snapshot?.avatar_path!==old)return;
       snapshot.avatar_path=null;
       $('fighter-photo').removeAttribute('src');
       renderAvatar(null);
       feedback('portal-photo-feedback','Foto eliminada del perfil privado.','Private photo removed.');
     }catch {
+      if(user?.id!==owner)return;
       feedback('portal-photo-feedback','No se pudo eliminar la foto.','Could not remove the photo.');
-    }finally{$('portal-photo-remove').disabled=false;}
+    }finally{if(user?.id===owner)$('portal-photo-remove').disabled=false;}
   };
   $('portal-prior-edit-toggle').onclick=()=>{
     priorEditing=!priorEditing;
@@ -363,18 +381,19 @@
     }
     $('portal-prior-save').disabled=true;
     feedback('portal-prior-feedback','Guardando…','Saving…');
+    const owner=user.id;
     try {
-      const owner=user.id;
       const {data,error}=await client.rpc('rb_update_roster_prior',{p_prior:prior});
       if(error)throw error;
-      if(!user || owner!==user.id)return;
+      if(!snapshot || user?.id!==owner)return;
       snapshot.prior_record=data ?? null;
       priorEditing=false;
       $('portal-prior-form').hidden=true;
       renderPrior(snapshot.prior_record);
     }catch {
+      if(user?.id!==owner)return;
       feedback('portal-prior-feedback','No pudimos guardar el historial anterior.','Could not save the previous record.');
-    }finally{$('portal-prior-save').disabled=false;}
+    }finally{if(user?.id===owner)$('portal-prior-save').disabled=false;}
   };
   $('portal-logout').onclick=async()=>{
     try { await client.auth.signOut({scope:'local'}); }
@@ -382,5 +401,4 @@
   };
   document.addEventListener('languagechange',render);
   client.auth.onAuthStateChange((event,session)=>onSession(session));
-  client.auth.getSession().then(({data})=>onSession(data?.session)).catch(()=>visible('signin'));
 })();

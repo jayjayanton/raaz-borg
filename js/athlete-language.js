@@ -16,7 +16,8 @@
       if (!id || !["es", "en"].includes(lang)) return false;
       try {
         const { data, error } = await client.rpc("rb_set_language", { p_language: lang });
-        if (error || data !== lang || currentUser()?.id !== id) {
+        if (currentUser()?.id !== id) return false;
+        if (error || data !== lang) {
           display(lang, false);
           return false;
         }

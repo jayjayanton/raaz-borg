@@ -1026,3 +1026,94 @@ body:has(dialog[open]) { overflow:hidden }
   .order-options .p-cart { min-height:44px; }
   .size-row { flex-wrap:wrap; }
 }
+
+/* Home page. Use the event poster lettering and a broadcast-style film credit. */
+.nav-inner { padding-block:7px }
+.nav-logo img { width:222px }
+nav { background:#09090dfa }
+.nav-right .nav-cta {
+  background:none; color:#fff; border-radius:1px; border-color:#aaa9b0;
+}
+.nav-right .nav-cta:hover { background:#26242d }
+.nav-right :is(.lang-toggle,.burger) {
+  background:none; border-color:transparent; color:#fff; border-radius:0;
+}
+.nav-right :is(.lang-toggle,.burger):hover {color:var(--cyan)}
+.show-cover {padding:clamp(130px,11vw,174px) 0 clamp(50px,5vw,78px)}
+.cover-layout {grid-template-columns:minmax(0, .84fr) minmax(0, 1.16fr);gap:clamp(32px,4vw,70px)}
+.cover-copy .kicker {
+  display:flex;align-items:center;gap:13px;font:700 .82rem/1.4 var(--mono);
+  letter-spacing:.13em;color:#84eef1;margin-bottom:1.4rem;
+}
+.cover-copy .kicker::before {
+  content:"";transform:skew(-23deg);height:15px;width:24px;
+  background:repeating-linear-gradient(90deg,var(--cyan) 0 4px,transparent 4px 8px)
+}
+.cover-copy h1 {
+  font:400 min(7.23vw,100px)/1.03 var(--display);
+  letter-spacing:-.017em; text-transform:uppercase;
+}
+.cover-line {color:#ff438d;text-shadow:none}
+.cover-intro {font-size:clamp(1rem,1.22vw,1.125rem);line-height:1.55;max-width:46ch;color:#e0dfe4;margin-top:1.55rem}
+.cover-actions {gap:12px}
+.cover-actions .btn {border-radius:1px;padding:.9rem 1.3rem;font-weight:700}
+.cover-actions .btn-acid {background:#5de9ee;color:#09090f;border-color:#5de9ee}
+.cover-actions .btn-acid:hover {background:#b1fafa}
+.cover-actions .btn-ghost {background:#0b0a10a6;border-color:#aaa4b6;color:white}
+.cover-actions .btn-ghost:hover {background:#302c39}
+.show-cover .text-link {
+  border:0;background:transparent;border-radius:0;padding:10px 0;
+  font-size:.88rem;line-height:1.5;color:#e8e5ec;
+}
+.show-cover .text-link:hover {color:#76eff4;text-decoration:underline;text-underline-offset:4px}
+.cover-realms {margin-top:.45rem}
+.cover-realms::after,.show-film a::after {
+  content:"";display:inline-block;width:.48em;height:.48em;
+  margin-left:.85em;border:solid var(--cyan);border-width:0 2px 2px 0;
+  transform:translateY(-.15em) rotate(45deg);
+}
+.show-film a::after {transform:translateY(-.02em) rotate(-45deg)}
+.film-title {
+  display:flex;align-items:center;gap:14px;margin:0 0 10px;
+  color:#fff;font:700 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;
+}
+.film-title::before {
+  content:"";height:9px;flex:1;order:1;transform:skew(-24deg);
+  background:repeating-linear-gradient(90deg,#eae7fc80 0 1px, transparent 1px 6px);
+}
+.film-title span:last-child {order:2;color:#bbb8c3}
+.show-film video {border-color:#706a7c}
+.show-film figcaption {padding:.15rem 0;gap:0 12px;border-bottom:1px solid #ffffff40}
+.show-film figcaption span {font-size:.82rem}
+.street-intro h2 {text-wrap:balance}
+@media(max-width:1040px){
+  .cover-layout {gap:24px}
+  .cover-actions .btn {padding:.8rem 1rem}
+  .cover-intro {margin-top:1.2rem}
+}
+@media(max-width:900px){
+  .show-cover {padding:124px 0 32px}
+  .cover-layout {grid-template-columns:minmax(0,1fr);max-width:700px;gap:26px}
+  .cover-copy h1 {font-size:clamp(46px,14vw,92px)}
+  .cover-intro {max-width:56ch}
+  .show-film {max-width:none}
+  .cover-copy .kicker {margin-bottom:1.1rem}
+}
+@media(max-width:720px){
+  .nav-inner {padding:11px 14px}
+  .show-cover {padding-top:105px}
+  .cover-layout {padding-inline:5vw;gap:18px}
+  .show-film figcaption {align-items:center}
+  .show-film figcaption span,.show-film figcaption .text-link {font-size:.77rem}
+  .cover-copy .kicker {font-size:.735rem;letter-spacing:.08em;gap:10px}
+  .cover-intro {line-height:1.5;font-size:1rem}
+  .cover-actions {display:grid;grid-template-columns:auto auto;gap:9px;margin-top:1.15rem}
+  .cover-actions .btn {text-align:center;font-size:.85rem;padding:.8rem 6px}
+  .cover-realms {margin-top:.25rem}
+  .film-title {font-size:.7rem}
+}
+@media(max-width:375px){
+  .cover-actions .btn {font-size:.79rem}
+  .show-film figcaption {padding-top:.65rem}
+  .nav-right .nav-cta {white-space:nowrap}
+}
